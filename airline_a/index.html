@@ -4,22 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AeroVayu | Domestic Flights &amp; Offers (Synthetic Demo)</title>
-  <link rel="stylesheet" href="./aerolink-airlines-ui-v2.css">
+  <link rel="stylesheet" href="./site.css">
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <header class="site-header">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="ico-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+    <symbol id="ico-swap" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></symbol>
+    <symbol id="ico-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header>
     <div class="utility">
       <div class="shell utility-inner">
         <div class="utility-links">
-          <a href="#departure-board" class="hide-mobile">Live board</a>
-          <span class="divider-v hide-mobile" aria-hidden="true"></span>
-          <a href="#status-section" class="hide-mobile">Support</a>
-          <span class="divider-v hide-mobile" aria-hidden="true"></span>
-          <a href="http://localhost:8080/">&larr; AeroLink Hub</a>
-          <span class="divider-v" aria-hidden="true"></span>
-          <button type="button" data-open-drawer="concierge">Assistant</button>
+          <a href="#departure-board" class="hide-sm">Live board</a>
+          <span class="divider hide-sm" aria-hidden="true"></span>
+          <a href="#status-section" class="hide-sm">Support</a>
+          <span class="divider hide-sm" aria-hidden="true"></span>
+          <a href="http://localhost:8080/">AeroLink Hub</a>
+          <span class="divider" aria-hidden="true"></span>
+          <button type="button" data-open-drawer="recovery">Recovery Pass</button>
+          <span class="divider" aria-hidden="true"></span>
+          <button type="button" data-open-drawer="concierge">Sign in</button>
         </div>
       </div>
     </div>
@@ -33,13 +42,15 @@
         AEROVAYU
       </a>
 
-      <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon" aria-hidden="true"><use href="#ico-menu"/></svg> Menu
+      </button>
 
-      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+      <nav id="primary-nav" aria-label="Primary">
         <button class="nav-item" type="button" aria-expanded="false" data-menu="book">Book &amp; Manage</button>
+        <a class="nav-item" href="#departure-board">Where We Fly</a>
         <a class="nav-item" href="#offers-section">Prepare to Travel</a>
-        <a class="nav-item" href="#status-section">Flight Status</a>
-        <button class="nav-item" type="button" data-open-drawer="recovery">Recovery Pass</button>
+        <a class="nav-item" href="#status-section">AeroVayu Experience</a>
         <button class="nav-item" type="button" data-open-drawer="concierge">Concierge</button>
       </nav>
     </div>
@@ -65,8 +76,10 @@
   <main id="top">
     <div class="crumb-wrap">
       <div class="shell breadcrumbs">
-        <a href="#top">Home</a><span class="slash">/</span>
-        <a href="#booking">Book Flights</a><span class="slash">/</span>
+        <a href="#top"><svg class="icon" aria-hidden="true"><use href="#ico-home"/></svg> Home</a>
+        <span class="slash">/</span>
+        <a href="#booking">Book Flights</a>
+        <span class="slash">/</span>
         <span aria-current="page">Flight Offers</span>
         <span class="prototype-label">Prototype &middot; Synthetic flight data</span>
       </div>
@@ -77,7 +90,7 @@
         <img src="./assets/hero_aerovayu.png" alt="">
       </div>
       <div class="hero-content">
-        <h1>Up to INR 500 off on domestic flights *</h1>
+        <h1>Up to &#8377;500 off on domestic flights *</h1>
       </div>
     </section>
 
@@ -89,19 +102,19 @@
           <button class="trip" type="button" data-trip="multi" aria-checked="false" role="radio"><span class="radio" aria-hidden="true"></span> Multi City</button>
         </div>
 
-        <form id="flight-form" class="flight-form" novalidate>
+        <form id="flight-form" novalidate>
           <div class="flight-fields">
             <label class="field"><span>From</span><input id="from-input" name="from" list="india-airports" value="Mumbai (BOM)" autocomplete="off"></label>
-            <button class="swap-btn" type="button" id="swap-route" aria-label="Swap origin and destination"><svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3" /></svg></button>
+            <button class="swap" type="button" id="swap-route" aria-label="Swap origin and destination"><svg class="icon" aria-hidden="true"><use href="#ico-swap"/></svg></button>
             <label class="field"><span>To</span><input id="to-input" name="to" list="india-airports" value="Delhi (DEL)" autocomplete="off"></label>
-            <label class="field"><span>Depart</span><input id="depart-input" name="depart" type="date"></label>
-            <label class="field" id="return-field"><span>Return</span><input id="return-input" name="return" type="date"></label>
+            <label class="field"><span>Depart</span><span class="date-wrap"><input id="depart-input" name="depart" type="date" required><span class="date-placeholder">Select date</span></span></label>
+            <label class="field" id="return-field"><span>Return</span><span class="date-wrap"><input id="return-input" name="return" type="date" required><span class="date-placeholder">Select date</span></span></label>
           </div>
-          <div class="booking-options">
-            <details class="booking-option"><summary>1 Adult</summary><div class="option-pop"><label>Adults <input type="number" min="1" max="9" value="1" name="adults"></label><label>Children <input type="number" min="0" max="6" value="0" name="children"></label></div></details>
-            <details class="booking-option"><summary>Economy</summary><div class="option-pop"><label>Cabin <select name="cabin"><option value="economy">Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option></select></label></div></details>
-            <details class="booking-option promo"><summary>Add promo code</summary><div class="option-pop"><label>Code <input type="text" name="promo" placeholder="DEMO500"></label><small>Synthetic promo codes adjust demo estimates only.</small></div></details>
-            <details class="booking-option"><summary>Concession: None</summary><div class="option-pop"><label>Category <select name="concession"><option value="none">None</option><option value="student">Student</option><option value="senior">Senior Citizen</option><option value="prm">PRM / Wheelchair</option></select></label></div></details>
+          <div class="options">
+            <details class="option"><summary><span class="opt-label">1 Adult</span> <svg class="icon small" aria-hidden="true"><use href="#ico-chev"/></svg></summary><div class="option-pop"><label>Adults <input type="number" min="1" max="9" value="1" name="adults"></label><label>Children <input type="number" min="0" max="6" value="0" name="children"></label></div></details>
+            <details class="option"><summary><span class="opt-label">Economy</span> <svg class="icon small" aria-hidden="true"><use href="#ico-chev"/></svg></summary><div class="option-pop"><label>Cabin <select name="cabin"><option value="economy">Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option></select></label></div></details>
+            <details class="option promo-opt"><summary><span class="opt-label">Add promo code</span> <svg class="icon small" aria-hidden="true"><use href="#ico-chev"/></svg></summary><div class="option-pop"><label>Code <input type="text" name="promo" placeholder="DEMO500"></label><small>Synthetic promo codes adjust demo estimates only.</small></div></details>
+            <details class="option"><summary><span class="opt-label">Concession: None</span> <svg class="icon small" aria-hidden="true"><use href="#ico-chev"/></svg></summary><div class="option-pop"><label>Category <select name="concession"><option value="none">None</option><option value="student">Student</option><option value="senior">Senior Citizen</option><option value="prm">PRM / Wheelchair</option></select></label></div></details>
           </div>
           <button class="search-button" type="submit">Search</button>
           <div id="search-output" class="search-output" hidden></div>
@@ -110,21 +123,25 @@
 
       <section id="offers-section" class="offers-section">
         <div class="offer-headlines">
-          <h2>Up to INR 500 off* per person on domestic trunk bookings</h2>
+          <h2>Up to &#8377;500 off* per person on domestic trunk bookings</h2>
           <h2>15 kg checked &amp; 7 kg cabin baggage included on demo fares</h2>
         </div>
+        <div class="section-heading">
+          <h2>Offer details</h2>
+          <span class="source-status"><span class="status-dot" aria-hidden="true"></span> Reference snapshot</span>
+        </div>
         <div class="offer-card">
-          <p>All routes, schedules, fares, and policies on this origin are synthetic demonstration records powered by <code>shared/india_flight_engine.js</code>. Select any flight above or open <strong>Recovery Pass</strong> in the side panel for AL101 disruption rebooking.</p>
+          <p class="card-desc">All routes, schedules, fares, and policies on this origin are synthetic demonstration records powered by <code>india_flight_engine.js</code>. Select any flight above or open <strong>Recovery Pass</strong> for AL101 disruption rebooking.</p>
         </div>
         <details class="terms">
-          <summary>Offer details</summary>
+          <summary>Terms &amp; Conditions <svg class="icon" aria-hidden="true"><use href="#ico-chev"/></svg></summary>
           <div class="terms-body">
             <table>
               <thead><tr><th>Tier</th><th>Checked Bag</th><th>Cabin Bag</th><th>Change Fee (Demo)</th></tr></thead>
               <tbody>
-                <tr><td>Value</td><td>15 kg</td><td>7 kg</td><td>INR 2,500</td></tr>
-                <tr><td>Flex</td><td>20 kg</td><td>7 kg</td><td>INR 0 (once)</td></tr>
-                <tr><td>Business</td><td>30 kg</td><td>10 kg</td><td>INR 0</td></tr>
+                <tr><td>Value</td><td>15 kg</td><td>7 kg</td><td>&#8377;2,500</td></tr>
+                <tr><td>Flex</td><td>20 kg</td><td>7 kg</td><td>&#8377;0 (once)</td></tr>
+                <tr><td>Business</td><td>30 kg</td><td>10 kg</td><td>&#8377;0</td></tr>
               </tbody>
             </table>
           </div>
@@ -132,14 +149,14 @@
       </section>
 
       <section id="status-section" class="status-section">
-        <div class="status-heading"><h2>Flight status</h2><span class="source-status">Synthetic simulation</span></div>
+        <div class="status-heading"><h2>Flight status</h2><span id="status-source">Synthetic simulation</span></div>
         <p>Check live domestic departure and arrival status by flight number and date.</p>
-        <form id="status-form" class="status-form">
+        <form id="status-form">
           <label>Flight number<input name="flightNo" placeholder="e.g. AL101" required></label>
           <label>Departure date<input name="date" type="date"></label>
-          <button class="btn-status" type="submit">Check status</button>
+          <button type="submit">Check status</button>
         </form>
-        <div id="status-result" class="status-result" aria-live="polite"></div>
+        <div id="status-result" aria-live="polite"></div>
         <div class="status-links">
           <button type="button" data-open-drawer="recovery">Open AL101 Recovery Pass</button>
           <button type="button" data-open-drawer="concierge">Ask Concierge</button>
@@ -149,16 +166,17 @@
       <section id="departure-board" class="departure-board">
         <div class="board-heading">
           <div><h2>Departure board</h2><p>Simulated flight movements &middot; Airport local time (IST)</p></div>
-          <div class="utility-links"><span class="board-meta tabular" id="board-updated">Updated --:-- IST</span><button class="btn-board" type="button" id="live-toggle">LIVE</button></div>
+          <div class="utility-links"><span id="board-updated">Updated --:-- IST</span></div>
         </div>
-        <form id="board-form" class="board-form">
+        <form id="board-form">
           <label>Airport<select id="board-airport" name="airport"></select></label>
           <label>Status<select id="board-status" name="status"><option value="all">All statuses</option><option value="SCHEDULED">Scheduled</option><option value="CHECK-IN">Check-in</option><option value="BOARDING">Boarding</option><option value="DELAYED">Delayed</option><option value="CANCELLED">Cancelled</option><option value="LANDED">Landed</option></select></label>
-          <button class="btn-board" type="submit">Refresh</button>
+          <button type="submit">Refresh</button>
+          <button type="button" id="live-toggle">LIVE</button>
         </form>
         <div class="board-scroll">
           <table>
-            <thead><tr><th>Flight</th><th>Destination</th><th>Scheduled</th><th>Estimated</th><th>Gate</th><th>Fare (Demo)</th><th>Status</th></tr></thead>
+            <thead><tr><th>Flight</th><th>Destination</th><th>Scheduled</th><th>Estimated</th><th>Status</th></tr></thead>
             <tbody id="board-tbody"></tbody>
           </table>
         </div>
@@ -166,19 +184,19 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer>
     <div class="shell footer-inner">
       <div><strong>AeroVayu</strong><p>Independent synthetic demo website &middot; No real bookings or payments processed here.</p></div>
       <div class="footer-links">
+        <a id="csv-dataset" href="#">Flight CSV &darr;</a>
+        <a id="current-dataset" href="#">Current JSON &darr;</a>
         <a href="http://localhost:8080/">AeroLink Hub</a>
         <button type="button" data-open-drawer="recovery">Recovery Pass</button>
-        <button type="button" data-open-drawer="concierge">Concierge</button>
         <button type="button" id="open-legal">Terms &amp; Privacy</button>
       </div>
     </div>
   </footer>
 
-  <button class="drawer-fab" type="button" data-open-drawer="concierge" aria-controls="side-drawer">Concierge &amp; Pass</button>
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
 
   <aside id="side-drawer" class="side-drawer" role="dialog" aria-modal="true" aria-label="Recovery Pass and Travel Concierge" aria-hidden="true">

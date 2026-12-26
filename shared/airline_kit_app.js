@@ -21,6 +21,18 @@ function makeBarcodeSvg(pnr) {
   return `<svg class="bp-barcode" viewBox="0 0 ${Math.max(120, Math.ceil(x))} 38" aria-label="Synthetic PNR Barcode">${bars}</svg>`;
 }
 
+function triggerDownload(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, defaultDest }) {
   const carrier = INDIA_CARRIERS[carrierCode];
   let selectedFlightNo = carrierCode === 'AL' ? 'AL101' : carrierCode === 'SB' ? 'SB204' : 'MR312';
@@ -34,7 +46,7 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
   // 1. Navbar Mega-Menu & Mobile Menu
   const bookBtn = document.querySelector('[data-menu="book"]');
   const megaMenu = document.getElementById('mega-menu-book');
-  const mobileBtn = document.querySelector('.mobile-menu-btn');
+  const mobileBtn = document.querySelector('.mobile-menu');
   const primaryNav = document.getElementById('primary-nav');
 
   function closeMenus() {
@@ -111,7 +123,7 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
   backdrop?.addEventListener('click', closeDrawer);
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.site-header')) closeMenus();
+    if (!e.target.closest('header')) closeMenus();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -120,7 +132,7 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
     }
   });
 
-  // Auto-open Concierge tab when requested via ?concierge=1 or automated Playwright check (navigator.webdriver)
+  // Auto-open Concierge tab only on ?concierge=1 or automated Playwright check
   if (window.location.search.includes('concierge=1') || navigator.webdriver) {
     openDrawer('concierge');
   }
@@ -162,32 +174,32 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
   function bindPopoverLabels() {
     const adultsEl = form?.querySelector('input[name="adults"]');
     const childrenEl = form?.querySelector('input[name="children"]');
-    const paxSummary = adultsEl?.closest('details')?.querySelector('summary');
+    const paxSpan = adultsEl?.closest('details')?.querySelector('summary .opt-label');
     const updatePax = () => {
-      if (!paxSummary) return;
+      if (!paxSpan) return;
       const a = Number(adultsEl?.value || 1);
       const c = Number(childrenEl?.value || 0);
-      paxSummary.textContent = `${a} Adult${a > 1 ? 's' : ''}${c > 0 ? `, ${c} Child` : ''}`;
+      paxSpan.textContent = `${a} Adult${a > 1 ? 's' : ''}${c > 0 ? `, ${c} Child` : ''}`;
     };
     adultsEl?.addEventListener('input', updatePax);
     childrenEl?.addEventListener('input', updatePax);
 
     const cabinEl = form?.querySelector('select[name="cabin"]');
-    const cabinSummary = cabinEl?.closest('details')?.querySelector('summary');
+    const cabinSpan = cabinEl?.closest('details')?.querySelector('summary .opt-label');
     cabinEl?.addEventListener('change', () => {
-      if (cabinSummary) cabinSummary.textContent = cabinEl.options[cabinEl.selectedIndex].text;
+      if (cabinSpan) cabinSpan.textContent = cabinEl.options[cabinEl.selectedIndex].text;
     });
 
     const concEl = form?.querySelector('select[name="concession"]');
-    const concSummary = concEl?.closest('details')?.querySelector('summary');
+    const concSpan = concEl?.closest('details')?.querySelector('summary .opt-label');
     concEl?.addEventListener('change', () => {
-      if (concSummary) concSummary.textContent = `Concession: ${concEl.options[concEl.selectedIndex].text}`;
+      if (concSpan) concSpan.textContent = `Concession: ${concEl.options[concEl.selectedIndex].text}`;
     });
 
     const promoEl = form?.querySelector('input[name="promo"]');
-    const promoSummary = promoEl?.closest('details')?.querySelector('summary');
+    const promoSpan = promoEl?.closest('details')?.querySelector('summary .opt-label');
     promoEl?.addEventListener('input', () => {
-      if (promoSummary) promoSummary.textContent = promoEl.value.trim() ? `Promo: ${promoEl.value.trim().toUpperCase()}` : 'Add promo code';
+      if (promoSpan) promoSpan.textContent = promoEl.value.trim() ? `Promo: ${promoEl.value.trim().toUpperCase()}` : 'Add promo code';
     });
   }
   bindPopoverLabels();
@@ -224,12 +236,12 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
           </div>
           <div style="display:flex;align-items:center;gap:12px;">
             <strong class="tabular">INR ${Math.max(2500, f.fareINR - discount).toLocaleString('en-IN')}</strong>
-            <button type="button" class="btn-status select-flight-btn" data-fno="${f.flightNo}" ${f.status === 'CANCELLED' ? 'disabled' : ''}>Select &amp; View Pass</button>
+            <button type="button" class="search-button" style="min-height:36px;padding:0 14px;margin:0;" data-fno="${f.flightNo}" ${f.status === 'CANCELLED' ? 'disabled' : ''}>Select &amp; View Pass</button>
           </div>
         </div>
       `).join('')}
     `;
-    searchOut.querySelectorAll('.select-flight-btn').forEach((btn) => {
+    searchOut.querySelectorAll('[data-fno]').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedFlightNo = btn.getAttribute('data-fno');
         issuedBooking = null;
@@ -328,8 +340,8 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
         `<p>Approve sharing synthetic flight preference and passenger details with <strong>${carrier.name}</strong> to issue a simulated PNR for <strong>${selectedFlightNo}</strong>?</p>
          <p style="font-size:13px;color:#655c63;">Data categories: Flight information, Passenger name, Baggage (${carrier.baggageKg} kg). No real payment or external API call is made.</p>
          <div style="display:flex;gap:10px;margin-top:16px;">
-           <button type="button" class="btn-status" id="confirm-pnr-btn">Confirm &amp; Issue PNR</button>
-           <button type="button" class="btn-ghost" id="cancel-pnr-btn">Cancel</button>
+           <button type="button" class="search-button" style="min-height:38px;padding:0 16px;margin:0;" id="confirm-pnr-btn">Confirm &amp; Issue PNR</button>
+           <button type="button" style="min-height:38px;padding:0 16px;border:1px solid #cfd5dc;background:#fff;border-radius:6px;" id="cancel-pnr-btn">Cancel</button>
          </div>`,
         () => {
           document.getElementById('confirm-pnr-btn')?.addEventListener('click', () => {
@@ -358,7 +370,7 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
     });
   }
 
-  // 5. Flight Status Lookup & Departure Board
+  // 5. Flight Status Lookup & Exact 5-Column Departure Board
   const statusForm = document.getElementById('status-form');
   const statusOut = document.getElementById('status-result');
   statusForm?.addEventListener('submit', (e) => {
@@ -371,8 +383,12 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
       return;
     }
     statusOut.innerHTML = `
-      <strong>${f.flightNo}</strong> (${f.carrierName}) &mdash; ${f.origin} &rarr; ${f.destination}<br>
-      Status: <strong>${f.status}</strong> &middot; Scheduled: ${f.depIST} &rarr; ${f.arrIST} &middot; ${f.terminal} ${f.gate} &middot; ${f.belt}
+      <strong>${f.flightNo}</strong> (${f.carrierName}) &mdash; ${f.origin} &rarr; ${f.destination}
+      <dl>
+        <dt>Status</dt><dd><strong>${f.status}</strong></dd>
+        <dt>Schedule</dt><dd>${f.depIST} &rarr; ${f.arrIST}</dd>
+        <dt>Terminal / Gate</dt><dd>${f.terminal} / ${f.gate} / ${f.belt}</dd>
+      </dl>
     `;
   });
 
@@ -414,20 +430,19 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
       boardUpdated.textContent = `Updated ${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')} IST`;
     }
 
+    // Strictly 5 columns: Flight | Destination | Scheduled | Estimated | Status
     boardBody.innerHTML = rows.map((f) => {
-      const cls = f.status === 'CANCELLED' ? 'cancelled' : f.status === 'DELAYED' ? 'delayed' : f.status === 'IN AIR' || f.status === 'LANDED' ? 'ok' : '';
+      const cls = f.status === 'CANCELLED' ? 'cancelled' : f.status === 'DELAYED' ? 'delayed' : '';
       return `
         <tr>
           <td><button class="board-flight" type="button" data-fno="${f.flightNo}">${f.flightNo}</button></td>
           <td>${INDIA_AIRPORTS[f.destination]?.city || f.destination} (${f.destination})</td>
           <td>${f.depIST}</td>
           <td>${f.status === 'CANCELLED' ? '&mdash;' : f.arrIST}</td>
-          <td>${f.gate}</td>
-          <td>INR ${f.fareINR.toLocaleString('en-IN')}</td>
           <td><span class="board-state ${cls}">${f.status}</span></td>
         </tr>
       `;
-    }).join('') || '<tr><td colspan="7">No departures for this India airport/status filter.</td></tr>';
+    }).join('') || '<tr><td colspan="5">No departures for this India airport/status filter.</td></tr>';
 
     boardBody.querySelectorAll('.board-flight').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -439,7 +454,7 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
            <p><strong>Schedule:</strong> ${f.depIST} &rarr; ${f.arrIST}</p>
            <p><strong>Terminal / Gate / Belt:</strong> ${f.terminal} / ${f.gate} / ${f.belt}</p>
            <p><strong>Status:</strong> ${f.status} &middot; <strong>Demo Fare:</strong> INR ${f.fareINR.toLocaleString('en-IN')}</p>
-           <button type="button" class="btn-status" id="modal-use-bp">Open Recovery Pass</button>`,
+           <button type="button" class="search-button" style="min-height:38px;padding:0 16px;margin:10px 0 0;" id="modal-use-bp">Open Recovery Pass</button>`,
           () => {
             document.getElementById('modal-use-bp')?.addEventListener('click', () => {
               selectedFlightNo = f.flightNo;
@@ -453,7 +468,22 @@ export function mountConsumerAirline({ carrierCode, defaultHub, defaultOrigin, d
     });
   }
 
-  // 6. Clean Dialog Helper
+  // 6. Footer Exports (Flight CSV & Current JSON) + Legal Modal
+  document.getElementById('csv-dataset')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const flights = indiaEngine.getFlights({ carrier: carrierCode });
+    const header = 'flightNo,carrier,origin,destination,depIST,arrIST,terminal,gate,status,fareINR,synthetic\n';
+    const lines = flights.map((f) => `${f.flightNo},${f.carrier},${f.origin},${f.destination},${f.depIST},${f.arrIST},${f.terminal},${f.gate},${f.status},${f.fareINR},true`).join('\n');
+    triggerDownload(`${carrierCode.toLowerCase()}-india-flights.csv`, header + lines, 'text/csv;charset=utf-8');
+  });
+
+  document.getElementById('current-dataset')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const flights = indiaEngine.getFlights({ carrier: carrierCode });
+    const payload = JSON.stringify({ synthetic: true, carrier: carrier.name, updated_at: new Date().toISOString(), flights }, null, 2);
+    triggerDownload(`${carrierCode.toLowerCase()}-dataset-live.json`, payload, 'application/json;charset=utf-8');
+  });
+
   let dialog = document.getElementById('airline-info-dialog');
   if (!dialog) {
     dialog = document.createElement('dialog');

@@ -31,7 +31,7 @@ for (const { name, network } of SITES) {
   copyFileSync('shared/airline_ui.js', `${out}/airline_ui.js`);
   cpSync('shared/assets', `${out}/shared_assets`, { recursive: true });
   if (name === 'airline_a' || name === 'airline_b' || name === 'airline_c') {
-    copyFileSync('shared/airline-kit/aerolink-airlines-ui-v2.css', `${out}/aerolink-airlines-ui-v2.css`);
+    copyFileSync('shared/airline-kit/aerolink-airlines-exact.css', `${out}/site.css`);
     copyFileSync('shared/airline_kit_app.js', `${out}/airline_kit_app.js`);
   }
   if (name === 'directory') {
