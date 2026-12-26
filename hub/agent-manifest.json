@@ -1,0 +1,74 @@
+{
+  "brand": "AeroLink Hub",
+  "networks": [
+    {
+      "name": "aerolink_hub",
+      "front_man": "hub_front",
+      "hocon": "./aerolink_hub.network.json",
+      "description": "One-stop passenger assistant querying 3 independent Airlines, Airport+Weather, and Directory agents.",
+      "tags": ["agentified-website", "aerolink", "hub"],
+      "sample_queries": [
+        "My flight AL101 is cancelled. What are my options?",
+        "Compare BOM to DEL options across AirA, AirB, and AirC.",
+        "What gate is flight AL108 at and what is the weather at BOM?",
+        "Is wheelchair assistance confirmed at BOM?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://localhost:8082",
+    "http://localhost:8083",
+    "http://localhost:8084",
+    "http://localhost:8085"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "AeroLink Hub calls the 5 partner sites listed in allowed_peers after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "aerolink_hub",
+    "front_man": "hub_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0018d6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "aerolink_hub",
+        "front_man": "hub_front",
+        "aliases": ["aerolink_hub", "hub_front"],
+        "url": "aerolink_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_hub_info"]
+  }
+}

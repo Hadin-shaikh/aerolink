@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airport &amp; Weather Desk — India Domestic Ops</title>
+  <link rel="stylesheet" href="./editorial.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="ed-mobile-bar">
+    <strong>AIRPORT &amp; WEATHER</strong>
+    <button type="button" id="mobile-menu-btn" class="ed-mobile-toggle">Menu</button>
+  </div>
+  <div class="ed-shell">
+    <aside class="ed-sidebar" aria-label="Airport Navigation">
+      <div>
+        <div class="ed-brand">
+          <span class="ed-brand-kicker">ORIGIN :8082 // APT</span>
+          <h1>Airport &amp; Weather</h1>
+          <span class="ed-origin-tag">India Ground &amp; Met Desk</span>
+        </div>
+        <nav class="ed-nav" role="tablist">
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-board">01 Live India Board</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-conflicts">02 Gate Conflicts</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-weather">03 Weather &amp; Diversion</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-ground">04 Accessibility &amp; Ground</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="true" aria-controls="view-assistant">05 Travel Assistant</button>
+        </nav>
+      </div>
+      <div class="ed-sidebar-foot">
+        <a class="ed-hub-back" href="http://localhost:8080/">&larr; Back to AeroLink Hub</a>
+      </div>
+    </aside>
+
+    <main class="ed-workspace">
+      <section class="ed-hero-band">
+        <div class="ed-hero-copy">
+          <span class="ed-hero-eyebrow">BOM / DEL / JAI // TERMINAL &amp; METEOROLOGY</span>
+          <h2 class="ed-hero-title">Airport &amp; Weather Control</h2>
+          <p class="ed-hero-sub">Live India departure/arrival boards, Gate 12 vs 18 conflict resolution, online/offline monsoon telemetry, and PRM ground support.</p>
+        </div>
+        <div class="ed-hero-visual">
+          <img src="./assets/atc_tower.png" alt="Airport air traffic control tower">
+          <img src="./assets/pushback_tug.png" alt="Airport pushback tug" style="max-height:76px;">
+          <img src="./shared_assets/radar_dish.png" alt="Weather radar dish" style="max-height:94px;">
+        </div>
+      </section>
+
+      <section class="ed-kpi-strip" aria-label="Airport Metrics">
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">India Flights</span><span id="kpi-active" class="ed-kpi-v">0</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Selected Airport</span><span id="kpi-airport" class="ed-kpi-v cobalt">BOM</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Gate Conflicts</span><span id="kpi-conflicts" class="ed-kpi-v">1</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Weather Feed</span><span id="kpi-wx-status" class="ed-kpi-v mono">ONLINE</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Live IST Clock</span><span id="kpi-clock" class="ed-kpi-v mono">--:--:-- IST</span></div>
+        <div class="ed-kpi-cell" style="justify-content:center;"><button type="button" id="live-toggle-btn" class="ed-live-btn is-live"><span class="ed-live-sq"></span>LIVE FEED</button></div>
+      </section>
+
+      <div class="ed-content">
+        <section id="view-board" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head">
+              <h2 class="ed-card-title">Live India Airport Board</h2>
+              <div class="ed-toolbar">
+                <select id="board-airport" class="ed-select"></select>
+                <select id="board-dir" class="ed-select">
+                  <option value="ALL">Departures &amp; Arrivals</option>
+                  <option value="DEPARTURES">Departures Only</option>
+                  <option value="ARRIVALS">Arrivals Only</option>
+                </select>
+              </div>
+            </div>
+            <div id="airport-map-container"></div>
+            <div class="ed-table-wrap" style="max-height:340px;">
+              <table class="ed-table">
+                <thead><tr><th>Flight</th><th>Carrier</th><th>Route</th><th>Dep IST</th><th>Arr IST</th><th>Gate / Belt</th><th>Status</th></tr></thead>
+                <tbody id="board-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-conflicts" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head">
+              <h2 class="ed-card-title">Gate 12 vs Gate 18 Conflict Resolution (BOM)</h2>
+              <button type="button" id="resolve-conflict-btn" class="ed-btn">Resolve Conflict &rarr; Gate 18</button>
+            </div>
+            <div id="conflict-cards" class="ed-grid-2"></div>
+            <div id="conflict-timeline" class="conflict-timeline"></div>
+          </div>
+        </section>
+
+        <section id="view-weather" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head">
+              <h2 class="ed-card-title">Live Meteorology &amp; Diversion Desk</h2>
+              <div class="ed-toolbar">
+                <select id="wx-airport" class="ed-select"></select>
+                <button type="button" id="wx-toggle-btn" class="ed-btn">Toggle Weather Online / Offline</button>
+              </div>
+            </div>
+            <div id="wx-panel"></div>
+            <div id="wx-gauges" class="wx-gauges"></div>
+          </div>
+          <div class="ed-card">
+            <div class="ed-card-head"><h2 class="ed-card-title">Hypothetical Diversion Plan (BOM &rarr; DEL / JAI)</h2><span class="pill pill-hypothetical">HYPOTHETICAL</span></div>
+            <div class="ed-subcard">
+              <h3>Monsoon Crosswind Alternate: Jaipur (JAI)</h3>
+              <p>When BOM crosswinds exceed 20 kt with &lt;2000m visibility, DEL-bound arrivals carry JAI as primary alternate with 4.5h express coach/rail ground coordination (illustrative only &mdash; not a confirmed booking).</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-ground" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head"><h2 class="ed-card-title">PRM Accessibility, Pushback Ramp &amp; Baggage Belts</h2></div>
+            <div class="ed-grid-3">
+              <div class="ed-subcard">
+                <h3>Wheelchair &amp; PRM Escort</h3>
+                <p><strong>WCHR / WCHS / WCHC</strong> available at BOM Terminal 2 PRM Desk near Gate 12 &amp; Gate 18.</p>
+                <p>Consent categories: Flight info, Passenger name, Accessibility preference, Contact info.</p>
+              </div>
+              <div class="ed-subcard">
+                <h3>Ramp &amp; Pushback Tugs</h3>
+                <p>Tug Unit T-04 assigned to Stand 18 (AL108 turnaround); Tug Unit T-07 on Stand 12.</p>
+              </div>
+              <div class="ed-subcard">
+                <h3>Domestic Baggage Belts</h3>
+                <p>Belts 1–6 active for India domestic arrivals; self-transfer passengers re-check at T2 Level 2.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-assistant" class="ed-view is-active" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head"><h2 class="ed-card-title">Airport &amp; Weather Travel Assistant</h2></div>
+            <div class="asst-prompts">
+              <button type="button" class="ed-btn outline prompt-btn" data-prompt="Check Gate 12 vs Gate 18 conflict for AL108 at BOM.">Gate 12 vs 18 Conflict</button>
+              <button type="button" class="ed-btn outline prompt-btn" data-prompt="What is the live weather at BOM and is JAI diversion active?">BOM Weather &amp; JAI Diversion</button>
+            </div>
+            <p id="assistant-status" role="status">Connecting Airport &amp; Weather Assistant...</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div class="chat-slot" data-ns-slot="chat"></div>
+                <div class="agents-slot" data-ns-slot="agents"></div>
+              </div>
+              <div data-ns-slot="settings"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="ed-footer-bar">
+        <span>&copy; 2026 AeroLink &middot; Synthetic India domestic demonstration data only &mdash; not real bookings or live air traffic.</span>
+        <a href="http://localhost:8080/">Return to AeroLink Hub</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

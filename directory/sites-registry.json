@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "data_label": "Synthetic Demo Data",
+  "source": "aviation_directory",
+  "verification_status": "Provider-reported",
+  "status": "Provider-reported",
+  "sites": [
+    { "name": "AeroLink Hub", "base_url": "http://localhost:8080", "network": "aerolink_hub", "role": "Passenger Hub" },
+    { "name": "AirA (AeroVayu)", "base_url": "http://localhost:8081", "network": "air_a_desk", "role": "Flagship Carrier" },
+    { "name": "Airport & Weather Desk", "base_url": "http://localhost:8082", "network": "airport_desk", "role": "Gates, Weather & Assistance" },
+    { "name": "Aviation Directory", "base_url": "http://localhost:8083", "network": "aviation_directory", "role": "Agent Discovery" },
+    { "name": "AirB (SkyBridge Air)", "base_url": "http://localhost:8084", "network": "air_b_desk", "role": "Competing Carrier" },
+    { "name": "AirC (Meridian Regional)", "base_url": "http://localhost:8085", "network": "air_c_desk", "role": "Regional & Self-Transfer" }
+  ]
+}

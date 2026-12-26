@@ -1,0 +1,264 @@
+{
+  "synthetic": true,
+  "source": "air_c_desk",
+  "updated_at": "2026-12-23T19:47:41.267Z",
+  "verification_status": "Provider-reported",
+  "airline_code": "MR",
+  "airline_name": "AirC (Meridian Regional)",
+  "data_label": "Synthetic Demo Data",
+  "last_updated": "2026-12-24 01:17",
+  "status": "Provider-reported",
+  "cargo_supported": false,
+  "cargo_note": "Cargo capability unavailable: Meridian Regional operates passenger-only regional service.",
+  "flights": [
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "MR501",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "BOM",
+      "to": "JAI",
+      "departs": "14:20",
+      "arrives": "16:10",
+      "flight_status": "On time",
+      "seats": 11,
+      "fare_inr": 5150,
+      "self_transfer": true,
+      "notes": "Regional turboprop/jet; separate-ticket self-transfer at JAI."
+    },
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "MR518",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "DEL",
+      "to": "IXC",
+      "departs": "22:15",
+      "arrives": "23:20",
+      "flight_status": "Delayed 30m",
+      "seats": 6,
+      "fare_inr": 4450,
+      "self_transfer": true,
+      "notes": "Late-night regional leg; hotel/meal voucher desk closes 23:30 at IXC."
+    },
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "MR602",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "BOM",
+      "to": "DXB",
+      "departs": "19:45",
+      "arrives": "21:55",
+      "flight_status": "On time",
+      "seats": 15,
+      "fare_inr": 16800,
+      "self_transfer": false,
+      "notes": "Evening regional-international connection; passport/visa check required at BOM."
+    },
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T01:47:41.267Z",
+      "verification_status": "Unverified",
+      "flight_id": "MR999",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "DEL",
+      "to": "JAI",
+      "departs": "23:10",
+      "arrives": "00:15",
+      "flight_status": "Scheduled (Stale feed)",
+      "seats": 4,
+      "fare_inr": 3900,
+      "self_transfer": true,
+      "notes": "Stale-update test record: feed last refreshed >18h ago; verify before relying on schedule."
+    },
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "MR621",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "BOM",
+      "to": "DEL",
+      "departs": "02:00",
+      "arrives": "04:10",
+      "flight_status": "On time",
+      "fare_inr": 6180,
+      "self_transfer": false,
+      "seats": 37
+    },
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "MR826",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "DEL",
+      "to": "BLR",
+      "departs": "03:30",
+      "arrives": "06:15",
+      "flight_status": "Boarding",
+      "fare_inr": 5271,
+      "self_transfer": false,
+      "seats": 35
+    },
+    {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "flight_id": "MR761",
+      "carrier": "AirC (Meridian Regional)",
+      "from": "BOM",
+      "to": "JAI",
+      "departs": "04:15",
+      "arrives": "06:00",
+      "flight_status": "Cancelled",
+      "fare_inr": 4665,
+      "self_transfer": false
+    }
+  ],
+  "options": {
+    "MR518": [
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Rebook",
+        "conditions": "Self-transfer warning: baggage must be collected and re-checked at DEL; hotel/meal coordination available if delay > 120m"
+      },
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Refund",
+        "conditions": "Voucher preferred; cash refund only for >180m delay"
+      },
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Credit",
+        "conditions": "Valid 6 months on Meridian Regional routes only"
+      }
+    ],
+    "MR501": [
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Rebook",
+        "conditions": "Point-to-point regional fare; INR 650 change fee"
+      }
+    ],
+    "MR761": [
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Rebook",
+        "conditions": "Next available AirC (Meridian Regional) flight; fare difference may apply"
+      },
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Refund",
+        "conditions": "Airline review required"
+      },
+      {
+        "synthetic": true,
+        "source": "air_c_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Credit",
+        "conditions": "Valid 12 months, airline approval required"
+      }
+    ]
+  },
+  "connections": {
+    "MR501": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "next": "MR518",
+      "min_transfer_minutes": 95,
+      "self_transfer": true,
+      "protected_connection": false,
+      "hotel_meal_notes": "Late-night arrival after 22:00: partner hotel shuttle (AeroInn IXC) & meal voucher desk available on confirmed >2h delay."
+    },
+    "MR999": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T01:47:41.267Z",
+      "verification_status": "Unverified",
+      "next": "None",
+      "min_transfer_minutes": 90,
+      "self_transfer": true,
+      "protected_connection": false,
+      "hotel_meal_notes": "Stale schedule record (>18h old) — confirm with Meridian Regional gate desk."
+    }
+  },
+  "baggage": {
+    "MR501": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Self-transfer: collect & re-check required",
+      "support_channel": "Meridian Regional Desk (Terminal 1C)",
+      "cargo_supported": false,
+      "cargo_message": "Cargo capability is explicitly unavailable on AirC (Meridian Regional) passenger flights."
+    },
+    "MR518": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "15kg checked; late-night collection at Belt 2",
+      "support_channel": "Meridian Regional Desk (DEL T1)",
+      "cargo_supported": false,
+      "cargo_message": "Cargo capability is explicitly unavailable on AirC (Meridian Regional) passenger flights."
+    },
+    "MR621": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Checked in",
+      "support_channel": "Meridian Regional Desk"
+    },
+    "MR826": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "In transfer",
+      "support_channel": "Meridian Regional Desk"
+    },
+    "MR761": {
+      "synthetic": true,
+      "source": "air_c_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Checked in",
+      "support_channel": "Meridian Regional Desk"
+    }
+  }
+}

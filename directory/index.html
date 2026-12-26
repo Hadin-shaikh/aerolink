@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviation Directory — 6-Origin India Network</title>
+  <link rel="stylesheet" href="./editorial.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="ed-mobile-bar">
+    <strong>AVIATION DIRECTORY</strong>
+    <button type="button" id="mobile-menu-btn" class="ed-mobile-toggle">Menu</button>
+  </div>
+  <div class="ed-shell">
+    <aside class="ed-sidebar" aria-label="Directory Navigation">
+      <div>
+        <div class="ed-brand">
+          <span class="ed-brand-kicker">ORIGIN :8083 // DIR</span>
+          <h1>Aviation Directory</h1>
+          <span class="ed-origin-tag">6-Origin Agent Registry</span>
+        </div>
+        <nav class="ed-nav" role="tablist">
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-registry">01 Network Registry</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-coverage">02 India Coverage Map</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="false" aria-controls="view-specs">03 Data Schema &amp; Specs</button>
+          <button type="button" class="ed-nav-btn" role="tab" aria-selected="true" aria-controls="view-assistant">04 Travel Assistant</button>
+        </nav>
+      </div>
+      <div class="ed-sidebar-foot">
+        <a class="ed-hub-back" href="http://localhost:8080/">&larr; Back to AeroLink Hub</a>
+      </div>
+    </aside>
+
+    <main class="ed-workspace">
+      <section class="ed-hero-band">
+        <div class="ed-hero-copy">
+          <span class="ed-hero-eyebrow">OPEN AGENTIC WEB // LIVE MANIFEST DISCOVERY</span>
+          <h2 class="ed-hero-title">6-Origin India Mesh</h2>
+          <p class="ed-hero-sub">Live reachability across all 6 local origins, 23 domestic Indian airports, and 3 synthetic carriers with zero LLM overhead.</p>
+        </div>
+        <div class="ed-hero-visual">
+          <img src="./shared_assets/radar_dish.png" alt="Aviation Directory telemetry radar dish" style="max-height:112px;">
+        </div>
+      </section>
+
+      <section class="ed-kpi-strip" aria-label="Directory Metrics">
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Registered Origins</span><span id="kpi-origins" class="ed-kpi-v">6</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Reachable</span><span id="kpi-reachable" class="ed-kpi-v cobalt">6 / 6</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">India Flights</span><span id="kpi-active" class="ed-kpi-v">0</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Active Corridors</span><span id="kpi-corridors" class="ed-kpi-v">0</span></div>
+        <div class="ed-kpi-cell"><span class="ed-kpi-k">Live IST Clock</span><span id="kpi-clock" class="ed-kpi-v mono">--:--:-- IST</span></div>
+        <div class="ed-kpi-cell" style="justify-content:center;"><button type="button" id="live-toggle-btn" class="ed-live-btn is-live"><span class="ed-live-sq"></span>LIVE FEED</button></div>
+      </section>
+
+      <div class="ed-content">
+        <section id="view-registry" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head">
+              <h2 class="ed-card-title">6-Origin Live Registry</h2>
+              <div class="ed-toolbar">
+                <input id="dir-search" class="ed-input" type="text" placeholder="Filter origins, networks, tools...">
+                <button type="button" id="refresh-btn" class="ed-btn">Refresh Live Status</button>
+              </div>
+            </div>
+            <p id="meta-line" class="ed-hero-sub">Probing registered AeroLink origins...</p>
+            <div class="ed-table-wrap">
+              <table class="ed-table">
+                <thead><tr><th>Origin Site</th><th>Network</th><th>Manifest</th><th>Capabilities</th><th>Launch URL</th><th>Status</th></tr></thead>
+                <tbody id="dir-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-coverage" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head"><h2 class="ed-card-title">India Domestic Coverage (23 Airports)</h2></div>
+            <div id="dir-map-container"></div>
+          </div>
+          <div class="ed-grid-3">
+            <div class="ed-subcard">
+              <img src="./shared_assets/aircraft_aira.png" alt="AirA AeroVayu" style="width:100%;height:72px;object-fit:contain;margin-bottom:8px;">
+              <h3>AirA (AeroVayu &middot; AL)</h3>
+              <p>A320-class trunk fleet &middot; 15 kg checked + 7 kg cabin &middot; AL101 disruption recovery.</p>
+            </div>
+            <div class="ed-subcard">
+              <img src="./shared_assets/aircraft_airb.png" alt="AirB SkyBridge" style="width:100%;height:72px;object-fit:contain;margin-bottom:8px;">
+              <h3>AirB (SkyBridge Air &middot; SB)</h3>
+              <p>A320neo-class alternate trunk &middot; 18-month wallet credit &middot; dynamic India fares.</p>
+            </div>
+            <div class="ed-subcard">
+              <img src="./shared_assets/aircraft_airc.png" alt="AirC Meridian" style="width:100%;height:72px;object-fit:contain;margin-bottom:8px;">
+              <h3>AirC (Meridian Regional &middot; MR)</h3>
+              <p>ATR-72 / Q400 feeder fleet &middot; Tier-2/3 India links &middot; self-transfer &amp; meal/hotel notes.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-specs" class="ed-view" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head"><h2 class="ed-card-title">Synthetic Data Contract &amp; Privacy Guardrails</h2></div>
+            <div class="ed-grid-3">
+              <div class="ed-subcard">
+                <h3>India-Only Domestic Feed</h3>
+                <p>Pure client-side deterministic generator covering 23 Indian airports with 90–120 rolling domestic flights and 9s live lifecycle ticks.</p>
+              </div>
+              <div class="ed-subcard">
+                <h3>Explicit Partner Consent (P5)</h3>
+                <p>Every cross-origin call from Hub to a partner desk requires explicit visitor approval on a consent card (or one-session Allow All).</p>
+              </div>
+              <div class="ed-subcard">
+                <h3>Strict Key Isolation (P6)</h3>
+                <p>Visitor BYOK keys stay in browser runtime memory and are sent only to the selected LLM router—never to partner desks.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-assistant" class="ed-view is-active" role="tabpanel">
+          <div class="ed-card">
+            <div class="ed-card-head"><h2 class="ed-card-title">Directory Travel Assistant</h2></div>
+            <div class="asst-prompts">
+              <button type="button" class="ed-btn outline prompt-btn" data-prompt="List all reachable AeroLink origins and their capabilities.">List Reachable Origins</button>
+              <button type="button" class="ed-btn outline prompt-btn" data-prompt="Which origins handle airline schedules vs airport weather?">Compare Desk Roles</button>
+            </div>
+            <p id="assistant-status" role="status">Connecting Directory Assistant...</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div class="chat-slot" data-ns-slot="chat"></div>
+                <div class="agents-slot" data-ns-slot="agents"></div>
+              </div>
+              <div data-ns-slot="settings"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="ed-footer-bar">
+        <span>&copy; 2026 AeroLink &middot; Synthetic India domestic demonstration data only &mdash; not real bookings or live air traffic.</span>
+        <a href="http://localhost:8080/">Return to AeroLink Hub</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

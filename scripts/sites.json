@@ -1,0 +1,8 @@
+{
+ "hub":{"port":8080,"live":""},
+ "airline_a":{"port":8081,"live":""},
+ "airport":{"port":8082,"live":""},
+ "directory":{"port":8083,"live":""},
+ "airline_b":{"port":8084,"live":""},
+ "airline_c":{"port":8085,"live":""}
+}

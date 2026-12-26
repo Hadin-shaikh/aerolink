@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --cobalt: #001ccf;
+  --ice: #f4f6ff;
+  --navy: #000a8c;
+  --btn-blue: #0018d6;
+  --focus: #889ef6;
+  --warn-bg: #fff8db;
+  --warn-border: #d97706;
+  --shadow-btn: 6px 6px 0 #000a8c;
+  --shadow-card: 10px 10px 0 #000a8c;
+  --shadow-card-sm: 8px 8px 0 #000a8c;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  background: var(--cobalt);
+  color: var(--ice);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--btn-blue);
+  font-weight: 600;
+}
+
+button, .btn {
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid var(--navy);
+  background: var(--btn-blue);
+  color: #ffffff;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:hover, .btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 var(--navy);
+}
+
+button:active, .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--navy);
+}
+
+button.secondary, .btn.secondary {
+  background: var(--ice);
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.card {
+  background: var(--ice);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1.5px solid var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.pill-confirmed { background: #dcfce7; color: #166534; border-color: #166534; }
+.pill-provider  { background: #dbeafe; color: #1e40af; border-color: #1e40af; }
+.pill-unverified, .pill-conflict { background: #ffedd5; color: #9a3412; border-color: #c2410c; }
+.pill-hypothetical { background: #fef3c7; color: #92400e; border-color: #b45309; }
+.pill-simulated { background: var(--navy); color: var(--ice); border-color: var(--navy); }

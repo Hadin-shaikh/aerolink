@@ -1,0 +1,304 @@
+{
+  "synthetic": true,
+  "source": "airport_desk",
+  "updated_at": "2026-12-23T19:47:41.267Z",
+  "verification_status": "Provider-reported",
+  "data_label": "Synthetic Demo Data",
+  "last_updated": "2026-12-24 01:17",
+  "status": "Provider-reported",
+  "weather_online": true,
+  "gates": {
+    "AL108": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Unverified",
+      "airport_gate": {
+        "gate": "18",
+        "updated": "14:08",
+        "source": "airport_desk"
+      },
+      "airline_gate_copy": {
+        "gate": "12",
+        "updated": "14:05",
+        "source": "air_a_desk"
+      },
+      "conflict_detected": true,
+      "note": "Gate conflict detected: Airport shows Gate 18 (14:08), AirA shows Gate 12 (14:05). Verify on terminal FIDS before boarding."
+    },
+    "SB204": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "airport_gate": {
+        "gate": "22",
+        "updated": "01:17",
+        "source": "airport_desk"
+      },
+      "airline_gate_copy": {
+        "gate": "22",
+        "updated": "01:17",
+        "source": "air_b_desk"
+      },
+      "conflict_detected": false
+    },
+    "MR501": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "04",
+        "updated": "01:17",
+        "source": "airport_desk"
+      },
+      "airline_gate_copy": {
+        "gate": "04",
+        "updated": "01:17",
+        "source": "air_c_desk"
+      },
+      "conflict_detected": false
+    },
+    "AL323": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "21",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "21",
+        "updated": "01:17",
+        "source": "air_a_desk"
+      }
+    },
+    "AL408": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "12",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "12",
+        "updated": "01:17",
+        "source": "air_a_desk"
+      }
+    },
+    "AL862": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "13",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "13",
+        "updated": "01:17",
+        "source": "air_a_desk"
+      }
+    },
+    "AL351": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "14",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "14",
+        "updated": "01:17",
+        "source": "air_a_desk"
+      }
+    },
+    "AL615": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "17",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "17",
+        "updated": "01:17",
+        "source": "air_a_desk"
+      }
+    },
+    "SB812": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "22",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "22",
+        "updated": "01:17",
+        "source": "air_b_desk"
+      }
+    },
+    "SB398": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "32",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "32",
+        "updated": "01:17",
+        "source": "air_b_desk"
+      }
+    },
+    "SB444": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "7",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "7",
+        "updated": "01:17",
+        "source": "air_b_desk"
+      }
+    },
+    "SB867": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport_gate": {
+        "gate": "24",
+        "updated": "01:17"
+      },
+      "airline_gate_copy": {
+        "gate": "24",
+        "updated": "01:17",
+        "source": "air_b_desk"
+      }
+    }
+  },
+  "weather": [
+    {
+      "synthetic": true,
+      "source": "WX_agent_01",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport": "BOM",
+      "condition": "Heavy rain",
+      "severity": "Moderate",
+      "linked_flight": null
+    },
+    {
+      "synthetic": true,
+      "source": "WX_agent_01",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport": "DEL",
+      "condition": "Scattered clouds",
+      "severity": "Low",
+      "linked_flight": null
+    },
+    {
+      "synthetic": true,
+      "source": "WX_agent_01",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport": "BLR",
+      "condition": "Gusty crosswinds",
+      "severity": "Moderate",
+      "linked_flight": null
+    },
+    {
+      "synthetic": true,
+      "source": "WX_agent_01",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport": "HYD",
+      "condition": "Scattered clouds",
+      "severity": "Low",
+      "linked_flight": null
+    },
+    {
+      "synthetic": true,
+      "source": "WX_agent_01",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport": "JAI",
+      "condition": "Low visibility fog",
+      "severity": "Moderate",
+      "linked_flight": null
+    },
+    {
+      "synthetic": true,
+      "source": "WX_agent_01",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "airport": "IXC",
+      "condition": "Scattered clouds",
+      "severity": "Low",
+      "linked_flight": null
+    }
+  ],
+  "assistance": {
+    "BOM": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "type": "Wheelchair",
+      "listed": true,
+      "confirmed": false,
+      "channel": "Terminal 2 PRM Help Desk",
+      "privacy_categories": [
+        "mobility_aid",
+        "terminal_escort",
+        "medical_privacy_scope"
+      ],
+      "note": "Passenger consent required before sharing mobility or medical categories with airport assistance desk."
+    },
+    "DEL": {
+      "synthetic": true,
+      "source": "airport_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "type": "Wheelchair",
+      "listed": true,
+      "confirmed": true,
+      "channel": "Terminal 3 PRM Desk",
+      "privacy_categories": [
+        "mobility_aid",
+        "terminal_escort"
+      ]
+    }
+  },
+  "diversion": {
+    "synthetic": true,
+    "source": "airport_desk",
+    "updated_at": "2026-12-23T19:47:41.267Z",
+    "verification_status": "Hypothetical",
+    "origin": "BOM",
+    "planned": "DEL",
+    "alternate": "JAI",
+    "status": "Hypothetical",
+    "ground": "Road (NH48 ~4.5h) or rail (Shatabdi Express ~4.5h) — needs live assessment; not a confirmed diversion."
+  }
+}

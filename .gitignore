@@ -1,0 +1,10 @@
+vendor/
+node_modules/
+dist/
+.env
+*.zip
+.agents/
+.claude/
+.codex/
+.impeccable/
+skills-lock.json

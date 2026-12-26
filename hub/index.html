@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AEROLINK — Six Desks. One Assistant.</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <!-- Real-Color Transparent Studio Jet Canvas -->
+  <canvas id="jet-canvas" aria-hidden="true"></canvas>
+
+  <!-- SECTION 1: OPENING FRAME & SCROLL-DRIVEN HORIZONTAL NETWORK STRIP -->
+  <section id="overview" class="track">
+    <header class="kv-nav">
+      <a class="kv-brand" href="#overview">AEROLINK</a>
+      <div class="kv-nav-right">
+        <a class="kv-link" href="#sec-chat">&rarr; Menu</a>
+        <a class="kv-link kv-hide-mobile" href="http://localhost:8083/" target="_blank" rel="noopener">Follow</a>
+        <button type="button" class="kv-pill-btn" data-scroll-to="#sec-chat">Open assistant</button>
+      </div>
+    </header>
+
+    <div class="scene">
+      <div id="speed-readout" class="speed-readout" aria-hidden="true">00 KM/H</div>
+
+      <!-- High-Impact Opening Hero Identity (fades out cleanly on scroll q: 0 -> 0.25) -->
+      <div id="hero-intro" class="hero-intro">
+        <p class="hero-eyebrow">OPEN AGENTIC AVIATION NETWORK</p>
+        <h1 class="hero-title">
+          <span>SIX DESKS.</span>
+          <span class="cobalt">ONE ASSISTANT.</span>
+        </h1>
+        <p class="hero-sub">Compare flights, resolve disruptions, and check live weather across independent airline desks&mdash;with explicit consent.</p>
+        <div class="hero-actions">
+          <button type="button" class="hero-cta" data-scroll-to="#sec-chat">Open assistant</button>
+          <a class="hero-scroll-link" href="#sec-chat" data-scroll-to="#sec-chat">Scroll to explore &darr;</a>
+        </div>
+      </div>
+
+      <!-- Layer 2: Giant #E9E9E9 OUR NETWORK behind jet cutout -->
+      <div id="our-network" class="our-network" aria-hidden="true">OUR NETWORK</div>
+
+      <!-- Layer 4: Rising #111111 Ground Band + Horizontal Strip -->
+      <div id="network-band" class="network-band">
+        <div id="strip" class="strip">
+          <div class="lead-block">
+            <h2 class="band-headline">
+              <span>EVERYTHING YOUR</span>
+              <span>JOURNEY NEEDS.</span>
+              <span class="cobalt">UNDER ONE HUB.</span>
+            </h2>
+            <div class="band-copy">
+              <p>From flight schedules and disruption recovery to gate conflicts and live weather, independent desks
+                coordinate in one mesh.</p>
+              <p>Explicit consent, live telemetry, and full provenance&mdash;one passenger assistant across every origin.</p>
+            </div>
+          </div>
+
+          <a class="service-card" href="http://localhost:8081/" target="_blank" rel="noopener">
+            <svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+            <span class="sc-title">AIRA DESK</span>
+            <span class="sc-desc">Schedules, AL101 disruption recovery, rebooking, refunds, and baggage rules.</span>
+          </a>
+
+          <a class="service-card" href="http://localhost:8084/" target="_blank" rel="noopener">
+            <svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 17h18M5 13l7-6 7 6M7 17v-3h10v3" />
+            </svg>
+            <span class="sc-title">AIRB DESK</span>
+            <span class="sc-desc">Alternate carrier lanes, seat availability, wallet credits, and fare
+              comparisons.</span>
+          </a>
+
+          <a class="service-card" href="http://localhost:8085/" target="_blank" rel="noopener">
+            <svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16v10H4zM8 7V4h8v3M8 12h8" />
+            </svg>
+            <span class="sc-title">AIRC DESK</span>
+            <span class="sc-desc">Regional connections, self-transfers, meal/hotel notes, and cargo limits.</span>
+          </a>
+
+          <a class="service-card" href="http://localhost:8082/" target="_blank" rel="noopener">
+            <svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v18M8 7h8l-1.5 4h-5zM6 21h12" />
+            </svg>
+            <span class="sc-title">AIRPORT &amp; WEATHER</span>
+            <span class="sc-desc">Gate 12 vs 18 conflict resolution, accessibility help, and live weather feed.</span>
+          </a>
+
+          <a class="service-card" href="http://localhost:8083/" target="_blank" rel="noopener">
+            <svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+            </svg>
+            <span class="sc-title">DIRECTORY</span>
+            <span class="sc-desc">Live 6-origin registry, manifest discovery, and real-time reachability checks.</span>
+          </a>
+        </div>
+
+        <div class="band-cta">
+          <button type="button" class="kv-pill-btn dark" data-scroll-to="#sec-chat">Open assistant</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CLEAN CHATGPT/GEMINI-STYLE FROSTED ASSISTANT -->
+  <section id="sec-chat" class="sec-chat" aria-label="AeroLink Hub AI Assistant">
+    <div class="chat-glass">
+      <header class="asst-topbar">
+        <div class="asst-brand">
+          <strong>AEROLINK</strong>
+          <span class="asst-mono">6-ORIGIN ASSISTANT</span>
+        </div>
+        <div class="asst-actions">
+          <button type="button" id="authorize-all-btn" class="asst-auth-btn">Authorize All Desks</button>
+          <button type="button" class="asst-back-btn" data-scroll-to="0">&larr; Overview</button>
+        </div>
+      </header>
+
+      <div class="chat-center">
+        <div class="chat-intro">
+          <h2>Where are you flying today?</h2>
+          <div class="asst-prompts" aria-label="Quick Scenarios">
+            <button type="button" class="prompt-btn"
+              data-prompt="My flight AL101 is cancelled. Compare AirA, AirB, and AirC, check AL108 gate conflicts, and give me a recovery plan.">AL101
+              Cancelled</button>
+            <button type="button" class="prompt-btn"
+              data-prompt="Compare BOM to DEL flight options, fares, and policies across AirA, AirB, and AirC.">Compare
+              3 Airlines</button>
+            <button type="button" class="prompt-btn"
+              data-prompt="What gate is flight AL108 at (check both airport and airline sources) and what is the live weather at BOM?">Gate
+              12 vs 18</button>
+            <button type="button" class="prompt-btn"
+              data-prompt="Show hypothetical diversion details for BOM to DEL vs JAI and ground transport options.">BOM&rarr;DEL/JAI
+              Diversion</button>
+          </div>
+          <p id="assistant-status" role="status">Connecting AeroLink Hub assistant...</p>
+        </div>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div class="chat-slot" data-ns-slot="chat"></div>
+            <div class="agents-slot" data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMPACT RUNWAY TOUCHDOWN BAND -->
+  <section id="sec-landing" class="sec-landing" aria-label="Aircraft Landing Runway">
+    <div class="landing-horizon">
+      <span>TOUCHDOWN // RUNWAY 27L</span>
+      <button type="button" class="kv-pill-btn" data-scroll-to="0">Replay intro &uarr;</button>
+    </div>
+  </section>
+
+  <!-- GLOBAL 4-COLUMN #111111 FOOTER -->
+  <footer class="global-footer" aria-label="AeroLink Footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">AEROLINK</div>
+        <p class="footer-desc">Multi-origin agentic aviation assistant demo.</p>
+        <span class="footer-mono">6 ORIGINS // SYNTHETIC DATA</span>
+      </div>
+
+      <div class="footer-col">
+        <h3>Network Desks</h3>
+        <ul>
+          <li><a href="http://localhost:8080/">Hub (:8080)</a></li>
+          <li><a href="http://localhost:8081/" target="_blank" rel="noopener">AirA (:8081)</a></li>
+          <li><a href="http://localhost:8084/" target="_blank" rel="noopener">AirB (:8084)</a></li>
+          <li><a href="http://localhost:8085/" target="_blank" rel="noopener">AirC (:8085)</a></li>
+          <li><a href="http://localhost:8082/" target="_blank" rel="noopener">Airport &amp; Weather (:8082)</a></li>
+          <li><a href="http://localhost:8083/" target="_blank" rel="noopener">Directory (:8083)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Platform</h3>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-scroll-to="#sec-chat">Open Assistant</button></li>
+          <li><button type="button" class="footer-link-btn" id="footer-authorize-btn">Authorize Session</button></li>
+          <li><button type="button" class="footer-link-btn" data-modal="privacy">Consent &amp; Key Isolation</button></li>
+          <li><button type="button" class="footer-link-btn" data-scroll-to="0">Replay Intro</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal &amp; Contact</h3>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-modal="terms">Terms &amp; Conditions</button></li>
+          <li><button type="button" class="footer-link-btn" data-modal="privacy">Privacy Policy</button></li>
+          <li><button type="button" class="footer-link-btn" data-modal="synthetic">Synthetic Data Notice</button></li>
+          <li><button type="button" class="footer-link-btn" data-modal="accessibility">Accessibility</button></li>
+          <li><button type="button" class="footer-link-btn" data-modal="contact">Contact</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 AeroLink. Synthetic demonstration data only &mdash; not real flight bookings, live air traffic, or operational advice.</span>
+      <a href="https://github.com/cognizant-ai-labs/agentic-web" target="_blank" rel="noopener">Built on Open Agentic Web</a>
+    </div>
+  </footer>
+
+  <!-- Swiss-Editorial Legal & Info Modal Dialog -->
+  <dialog id="legal-dialog" class="legal-dialog" aria-labelledby="legal-dialog-title">
+    <div class="legal-dialog-head">
+      <h2 id="legal-dialog-title">Notice</h2>
+      <button type="button" id="legal-dialog-close" class="legal-close" aria-label="Close dialog">&times;</button>
+    </div>
+    <div id="legal-dialog-body" class="legal-dialog-body"></div>
+  </dialog>
+</body>
+
+</html>

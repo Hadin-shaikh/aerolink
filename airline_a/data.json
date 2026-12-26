@@ -1,0 +1,296 @@
+{
+  "synthetic": true,
+  "source": "air_a_desk",
+  "updated_at": "2026-12-23T19:47:41.267Z",
+  "verification_status": "Provider-reported",
+  "airline_code": "AL",
+  "airline_name": "AirA (AeroVayu)",
+  "data_label": "Synthetic Demo Data",
+  "last_updated": "2026-12-24 01:17",
+  "status": "Provider-reported",
+  "cargo_supported": true,
+  "cargo_note": "Priority belly cargo available on widebody BOM-DEL rotations; inquire at AirA Cargo.",
+  "flights": [
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "flight_id": "AL101",
+      "carrier": "AirA (AeroVayu)",
+      "from": "BOM",
+      "to": "DEL",
+      "departs": "08:30",
+      "arrives": "10:45",
+      "flight_status": "Cancelled",
+      "fare_inr": 6450,
+      "self_transfer": false,
+      "notes": "Cancelled due to operational rotation; passengers eligible for rebook, refund, or credit review."
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "flight_id": "AL108",
+      "carrier": "AirA (AeroVayu)",
+      "from": "BOM",
+      "to": "DEL",
+      "departs": "13:00",
+      "arrives": "15:10",
+      "flight_status": "On time",
+      "seats": 12,
+      "fare_inr": 7250,
+      "self_transfer": false,
+      "notes": "Primary same-day rebooking option for AL101."
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "flight_id": "AL220",
+      "carrier": "AirA (AeroVayu)",
+      "from": "DEL",
+      "to": "IXC",
+      "departs": "12:30",
+      "arrives": "13:30",
+      "flight_status": "On time",
+      "seats": 18,
+      "fare_inr": 4100,
+      "self_transfer": false,
+      "notes": "Downstream DEL->IXC leg; AL108 arrives at 15:10 so AL220 cannot be caught on original schedule."
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "AL323",
+      "carrier": "AirA (AeroVayu)",
+      "from": "BOM",
+      "to": "DEL",
+      "departs": "02:15",
+      "arrives": "04:25",
+      "flight_status": "On time",
+      "fare_inr": 7341,
+      "self_transfer": false,
+      "seats": 17
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "AL408",
+      "carrier": "AirA (AeroVayu)",
+      "from": "DEL",
+      "to": "BLR",
+      "departs": "03:15",
+      "arrives": "06:00",
+      "flight_status": "On time",
+      "fare_inr": 5965,
+      "self_transfer": false,
+      "seats": 3
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "AL862",
+      "carrier": "AirA (AeroVayu)",
+      "from": "BOM",
+      "to": "JAI",
+      "departs": "04:00",
+      "arrives": "05:45",
+      "flight_status": "Delayed 20m",
+      "fare_inr": 7797,
+      "self_transfer": false,
+      "seats": 18
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "AL351",
+      "carrier": "AirA (AeroVayu)",
+      "from": "BLR",
+      "to": "HYD",
+      "departs": "05:45",
+      "arrives": "07:00",
+      "flight_status": "On time",
+      "fare_inr": 7334,
+      "self_transfer": false,
+      "seats": 15
+    },
+    {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "flight_id": "AL615",
+      "carrier": "AirA (AeroVayu)",
+      "from": "BOM",
+      "to": "GOI",
+      "departs": "06:00",
+      "arrives": "07:10",
+      "flight_status": "Delayed 20m",
+      "fare_inr": 6928,
+      "self_transfer": false,
+      "seats": 26
+    }
+  ],
+  "options": {
+    "AL101": [
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Rebook",
+        "conditions": "AL108 (13:00 BOM->DEL); INR 800 fare difference may apply; 12 seats open"
+      },
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Refund",
+        "conditions": "Full base-fare refund to original payment method; airline review required (5-7 business days)"
+      },
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Credit",
+        "conditions": "Travel credit valid 12 months on AirA; airline approval required"
+      }
+    ],
+    "AL862": [
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Rebook",
+        "conditions": "Next available AirA (AeroVayu) flight; fare difference may apply"
+      },
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Refund",
+        "conditions": "Airline review required"
+      },
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Credit",
+        "conditions": "Valid 12 months, airline approval required"
+      }
+    ],
+    "AL615": [
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Rebook",
+        "conditions": "Next available AirA (AeroVayu) flight; fare difference may apply"
+      },
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Refund",
+        "conditions": "Airline review required"
+      },
+      {
+        "synthetic": true,
+        "source": "air_a_desk",
+        "updated_at": "2026-12-23T19:47:41.267Z",
+        "verification_status": "Provider-reported",
+        "option": "Credit",
+        "conditions": "Valid 12 months, airline approval required"
+      }
+    ]
+  },
+  "connections": {
+    "AL101": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Confirmed",
+      "next": "AL220",
+      "min_transfer_minutes": 60,
+      "self_transfer": false,
+      "protected_connection": true,
+      "note": "Protected single-ticket connection at DEL T3; rebooking onto AL108 (arriving 15:10) misconnects with 12:30 AL220."
+    }
+  },
+  "baggage": {
+    "AL101": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Unverified",
+      "baggage_status": "Unknown",
+      "support_channel": "AIR_A service desk (BOM Terminal 2 Counter B14)"
+    },
+    "AL108": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Transfer pending rebook confirmation",
+      "support_channel": "AIR_A service desk (BOM Terminal 2 Counter B14)"
+    },
+    "AL323": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Loaded on aircraft",
+      "support_channel": "AIR_A service desk"
+    },
+    "AL408": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "In transfer",
+      "support_channel": "AIR_A service desk"
+    },
+    "AL862": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Delayed at origin",
+      "support_channel": "AIR_A service desk"
+    },
+    "AL351": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "In transfer",
+      "support_channel": "AIR_A service desk"
+    },
+    "AL615": {
+      "synthetic": true,
+      "source": "air_a_desk",
+      "updated_at": "2026-12-23T19:47:41.267Z",
+      "verification_status": "Provider-reported",
+      "baggage_status": "Checked in",
+      "support_channel": "AIR_A service desk"
+    }
+  }
+}

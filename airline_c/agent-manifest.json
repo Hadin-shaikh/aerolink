@@ -1,0 +1,68 @@
+{
+  "brand": "AirC (Meridian Regional) Airline Desk",
+  "networks": [
+    {
+      "name": "air_c_desk",
+      "front_man": "air_c_front",
+      "hocon": "./air_c_desk.network.json",
+      "description": "Check AirC (Meridian Regional) self-transfer flights, late-night hotel/meal notes, cargo unavailability, and stale-update records.",
+      "tags": ["agentified-website", "aerolink", "airline", "air_c"],
+      "sample_queries": [
+        "Does MR501 require self-transfer?",
+        "What hotel or meal coordination is available for MR518?",
+        "Can AirC carry commercial freight cargo?",
+        "Why is MR999 marked Unverified?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "air_c_desk",
+    "front_man": "air_c_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0018d6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "air_c_desk",
+        "front_man": "air_c_front",
+        "aliases": ["air_c_desk", "air_c_front"],
+        "url": "air_c_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_flight", "get_options", "get_connection", "get_baggage"]
+  }
+}
